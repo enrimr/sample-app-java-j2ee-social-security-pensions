@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Cotizacion.
+  Tabla: GISS_COTIZACIONES
+  Secuencia Oracle: SEQ_COTIZACIONES
+
+  Almacena el historial de cotizaciones a la Seguridad Social.
+  Crítico para el cálculo de la base reguladora de las pensiones.
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.cotizaciones.model">
+
+    <class name="Cotizacion" table="GISS_COTIZACIONES" optimistic-lock="version">
+
+        <id name="id" column="ID_COTIZACION" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_COTIZACIONES</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- Afiliado cotizante -->
+        <property name="nss"                    column="NSS"                     type="string"     length="12" not-null="true"/>
+
+        <!-- Empleador que cotiza por el trabajador -->
+        <property name="cccEmpleador"           column="CCC_EMPLEADOR"           type="string"     length="20" not-null="true"/>
+
+        <!-- Período de cotización (fechas de inicio y fin del contrato/alta) -->
+        <property name="periodoDesde"           column="PERIODO_DESDE"           type="date"       not-null="true"/>
+        <property name="periodoHasta"           column="PERIODO_HASTA"           type="date"       not-null="true"/>
+
+        <!-- Bases de cotización (PIC 9(11)V99 en COBOL) -->
+        <property name="baseContingenciasComunes"      column="BASE_CC"          type="big_decimal" precision="13" scale="2"/>
+        <property name="baseContingenciasProfesionales" column="BASE_CP"         type="big_decimal" precision="13" scale="2"/>
+
+        <!-- Cuotas aplicadas -->
+        <property name="cuotaObrera"            column="CUOTA_OBRERA"            type="big_decimal" precision="11" scale="2"/>
+        <property name="cuotaPatronal"          column="CUOTA_PATRONAL"          type="big_decimal" precision="11" scale="2"/>
+
+        <!-- Clasificación del trabajador -->
+        <!-- Grupo tarifa: 01 (Ingenieros) a 11 (Trabajadores menores de 18 años) -->
+        <property name="grupoTarifa"            column="GRUPO_TARIFA"            type="string"     length="2"/>
+
+        <!-- Régimen de cotización -->
+        <!-- GENERAL | AUTONOMOS | AGRARIO | EMPLEADOS_HOGAR | MAR | MINERIA -->
+        <property name="regimen"                column="REGIMEN"                  type="string"     length="20" not-null="true"/>
+
+        <!-- Jornada laboral (para cotización proporcional) -->
+        <property name="jornadaParcial"         column="JORNADA_PARCIAL"         type="boolean"    not-null="true"/>
+        <property name="porcentajeJornada"      column="PORCENTAJE_JORNADA"      type="big_decimal" precision="5" scale="2"/>
+
+        <!-- Situación especial (IT, maternidad, etc.) -->
+        <property name="situacionEspecial"      column="SITUACION_ESPECIAL"      type="string"     length="50"/>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"          column="FECHA_CREACION"          type="timestamp"  not-null="true"/>
+        <property name="fechaModificacion"      column="FECHA_MODIFICACION"      type="timestamp"/>
+        <property name="usuarioCreacion"        column="USUARIO_CREACION"        type="string"     length="50"/>
+        <property name="usuarioModificacion"    column="USUARIO_MODIFICACION"    type="string"     length="50"/>
+
+    </class>
+
+</hibernate-mapping>

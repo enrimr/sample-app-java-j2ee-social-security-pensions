@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Pago.
+  Tabla: GISS_PAGOS
+  Secuencia Oracle: SEQ_PAGOS
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.pagos.model">
+
+    <class name="Pago" table="GISS_PAGOS" optimistic-lock="version">
+
+        <id name="id" column="ID_PAGO" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_PAGOS</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- Referencia a la pensión que origina el pago -->
+        <property name="pensionId"       column="ID_PENSION"          type="long"       not-null="true"/>
+
+        <!-- NSS del pensionista para consultas directas -->
+        <property name="nss"             column="NSS"                  type="string"     length="12" not-null="true"/>
+
+        <!-- Período de nómina en formato YYYY-MM -->
+        <property name="periodoNomina"   column="PERIODO_NOMINA"       type="string"     length="7"  not-null="true"/>
+
+        <!-- Importes -->
+        <property name="importeBruto"    column="IMPORTE_BRUTO"        type="big_decimal" not-null="true" precision="13" scale="2"/>
+        <property name="importeIrpf"     column="IMPORTE_IRPF"         type="big_decimal" not-null="true" precision="13" scale="2"/>
+        <property name="importeNeto"     column="IMPORTE_NETO"         type="big_decimal" not-null="true" precision="13" scale="2"/>
+
+        <!-- Datos bancarios -->
+        <property name="ibanDestino"     column="IBAN_DESTINO"         type="string"     length="24" not-null="true"/>
+
+        <!-- Referencia COBOL/CICS del pago confirmado -->
+        <property name="referenciaCobol" column="REFERENCIA_COBOL"     type="string"     length="20"/>
+        <property name="codigoTransaccion" column="CODIGO_TRANSACCION" type="string"     length="4"/>
+
+        <!-- Estado del pago -->
+        <!-- PENDIENTE | PROCESADO | RECHAZADO | ANULADO -->
+        <property name="estadoPago"      column="ESTADO_PAGO"          type="string"     length="10" not-null="true"/>
+
+        <!-- Tipo de pago -->
+        <!-- NOMINA | PAGA_EXTRA | RETROACTIVO -->
+        <property name="tipoPago"        column="TIPO_PAGO"            type="string"     length="20"/>
+
+        <!-- Motivo de anulación (si aplica) -->
+        <property name="motivoAnulacion" column="MOTIVO_ANULACION"     type="string"     length="500"/>
+
+        <!-- Fechas -->
+        <property name="fechaPago"       column="FECHA_PAGO"           type="timestamp"/>
+        <property name="fechaAnulacion"  column="FECHA_ANULACION"      type="timestamp"/>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"    column="FECHA_CREACION"      type="timestamp"  not-null="true"/>
+        <property name="fechaModificacion" column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"  column="USUARIO_CREACION"    type="string"     length="50"/>
+        <property name="usuarioModificacion" column="USUARIO_MODIFICACION" type="string" length="50"/>
+
+    </class>
+
+</hibernate-mapping>

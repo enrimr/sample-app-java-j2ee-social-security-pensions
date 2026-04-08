@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE application PUBLIC
+    "-//Sun Microsystems, Inc.//DTD J2EE Application 1.3//EN"
+    "http://java.sun.com/dtd/application_1_3.dtd">
+
+<!--
+  Descriptor de despliegue EAR para la aplicación GISS.
+  Agrupa el módulo EJB y el módulo web en un único archivo desplegable.
+
+  Despliegue: giss.ear -> JBoss 4.2.3.GA /server/default/deploy/
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<application>
+
+    <display-name>GISS - Gestion Integral de la Seguridad Social</display-name>
+
+    <description>
+        Aplicacion de gestion integral de las pensiones y prestaciones
+        de la Seguridad Social Espanola. Version 1.0.0 (2008).
+    </description>
+
+    <!-- Modulo EJB: contiene los Session Beans y el MDB -->
+    <module>
+        <ejb>giss-ejb.jar</ejb>
+    </module>
+
+    <!-- Modulo Web: interfaz Struts con JSPs -->
+    <module>
+        <web>
+            <web-uri>giss-web.war</web-uri>
+            <context-root>/giss</context-root>
+        </web>
+    </module>
+
+</application>

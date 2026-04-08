@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Script de construccion Ant para la aplicacion GISS.
+  Gestion Integral de la Seguridad Social.
+
+  Targets principales:
+  - clean      : limpia los directorios de compilacion
+  - compile    : compila los fuentes Java
+  - test       : ejecuta los tests unitarios
+  - ejbjar     : empaqueta el modulo EJB (giss-ejb.jar)
+  - war        : empaqueta el modulo web (giss-web.war)
+  - ear        : genera el EAR final (giss.ear)
+  - deploy     : despliega en JBoss local
+  - all        : clean + compile + test + ear
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<project name="GISS" default="ear" basedir=".">
+
+    <!-- ============================================================ -->
+    <!-- PROPIEDADES                                                  -->
+    <!-- ============================================================ -->
+    <property file="build.properties"/>
+
+    <property name="app.name"        value="giss"/>
+    <property name="app.version"     value="1.0.0"/>
+    <property name="src.dir"         value="src/main/java"/>
+    <property name="resources.dir"   value="src/main/resources"/>
+    <property name="webapp.dir"      value="src/main/webapp"/>
+    <property name="test.src.dir"    value="src/test/java"/>
+    <property name="build.dir"       value="build"/>
+    <property name="classes.dir"     value="${build.dir}/classes"/>
+    <property name="test.classes"    value="${build.dir}/test-classes"/>
+    <property name="dist.dir"        value="dist"/>
+    <property name="lib.dir"         value="lib"/>
+    <property name="jboss.home"      value="/opt/jboss-4.2.3.GA"/>
+    <property name="jboss.deploy"    value="${jboss.home}/server/default/deploy"/>
+
+    <!-- ============================================================ -->
+    <!-- CLASSPATH                                                    -->
+    <!-- ============================================================ -->
+    <path id="compile.classpath">
+        <!-- Librerias J2EE del servidor JBoss -->
+        <fileset dir="${jboss.home}/lib">
+            <include name="*.jar"/>
+        </fileset>
+        <fileset dir="${jboss.home}/server/default/lib">
+            <include name="*.jar"/>
+        </fileset>
+        <!-- Dependencias del proyecto -->
+        <fileset dir="${lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+    </path>
+
+    <path id="test.classpath">
+        <path refid="compile.classpath"/>
+        <pathelement location="${classes.dir}"/>
+        <pathelement location="${test.classes}"/>
+    </path>
+
+    <!-- ============================================================ -->
+    <!-- TARGETS                                                      -->
+    <!-- ============================================================ -->
+
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${test.classes}"/>
+        <mkdir dir="${dist.dir}"/>
+        <echo message="Iniciando build de ${app.name} v${app.version}"/>
+    </target>
+
+    <target name="clean" description="Limpia los directorios de compilacion">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <echo message="Directorio de build limpiado"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compila los fuentes Java">
+        <echo message="Compilando fuentes..."/>
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               classpathref="compile.classpath"
+               debug="true"
+               debuglevel="lines,vars,source"
+               deprecation="true"
+               encoding="ISO-8859-1"
+               source="1.5"
+               target="1.5">
+            <compilerarg value="-Xlint:unchecked"/>
+        </javac>
+
+        <!-- Copiar recursos (XML de Hibernate, properties, etc.) -->
+        <copy todir="${classes.dir}">
+            <fileset dir="${resources.dir}">
+                <include name="**/*.xml"/>
+                <include name="**/*.properties"/>
+            </fileset>
+        </copy>
+
+        <echo message="Compilacion completada"/>
+    </target>
+
+    <target name="compile-tests" depends="compile" description="Compila los tests">
+        <javac srcdir="${test.src.dir}"
+               destdir="${test.classes}"
+               classpathref="test.classpath"
+               debug="true"
+               encoding="ISO-8859-1"
+               source="1.5"
+               target="1.5"/>
+    </target>
+
+    <target name="test" depends="compile-tests" description="Ejecuta los tests unitarios">
+        <echo message="Ejecutando tests unitarios..."/>
+        <junit printsummary="yes" haltonfailure="yes" fork="yes">
+            <classpath refid="test.classpath"/>
+            <formatter type="xml"/>
+            <formatter type="plain" usefile="false"/>
+            <batchtest todir="${build.dir}/test-reports">
+                <fileset dir="${test.classes}">
+                    <include name="**/*Test.class"/>
+                </fileset>
+            </batchtest>
+        </junit>
+        <echo message="Tests completados"/>
+    </target>
+
+    <target name="ejbjar" depends="compile" description="Genera el JAR del modulo EJB">
+        <echo message="Generando ${app.name}-ejb.jar..."/>
+        <jar destfile="${dist.dir}/${app.name}-ejb.jar">
+            <fileset dir="${classes.dir}">
+                <!-- Incluir todas las clases excepto las de la capa web -->
+                <include name="com/segsocial/giss/**/*.class"/>
+                <exclude name="com/segsocial/giss/**/action/*.class"/>
+                <exclude name="com/segsocial/giss/**/form/*.class"/>
+                <exclude name="com/segsocial/giss/**/filter/*.class"/>
+            </fileset>
+            <fileset dir="${classes.dir}">
+                <include name="hibernate/**/*.xml"/>
+                <include name="*.cfg.xml"/>
+                <include name="*.properties"/>
+                <include name="messages/**/*.properties"/>
+            </fileset>
+            <metainf dir="${resources.dir}/META-INF" includes="ejb-jar.xml"/>
+        </jar>
+        <echo message="EJB JAR generado: ${dist.dir}/${app.name}-ejb.jar"/>
+    </target>
+
+    <target name="war" depends="compile" description="Genera el WAR del modulo web">
+        <echo message="Generando ${app.name}-web.war..."/>
+        <war destfile="${dist.dir}/${app.name}-web.war"
+             webxml="${webapp.dir}/WEB-INF/web.xml">
+            <!-- Contenido web (JSPs, CSS, JS, imagenes) -->
+            <fileset dir="${webapp.dir}">
+                <include name="jsp/**"/>
+                <include name="css/**"/>
+                <include name="js/**"/>
+                <include name="images/**"/>
+                <include name="index.jsp"/>
+                <include name="META-INF/**"/>
+            </fileset>
+            <!-- WEB-INF adicional (struts-config, tiles, etc.) -->
+            <webinf dir="${webapp.dir}/WEB-INF">
+                <include name="struts-config.xml"/>
+                <include name="tiles-defs.xml"/>
+                <include name="validation.xml"/>
+                <include name="validator-rules.xml"/>
+            </webinf>
+            <!-- Clases de la capa web -->
+            <classes dir="${classes.dir}">
+                <include name="com/segsocial/giss/**/action/*.class"/>
+                <include name="com/segsocial/giss/**/form/*.class"/>
+                <include name="com/segsocial/giss/**/filter/*.class"/>
+                <include name="com/segsocial/giss/**/web/*.class"/>
+                <include name="messages/**/*.properties"/>
+            </classes>
+            <!-- Librerias web (Struts, taglibs) -->
+            <lib dir="${lib.dir}">
+                <include name="struts-1.3.*.jar"/>
+                <include name="commons-*.jar"/>
+                <include name="jakarta-oro-*.jar"/>
+            </lib>
+        </war>
+        <echo message="WAR generado: ${dist.dir}/${app.name}-web.war"/>
+    </target>
+
+    <target name="ear" depends="ejbjar,war" description="Genera el EAR final desplegable en JBoss">
+        <echo message="Generando ${app.name}.ear..."/>
+        <ear destfile="${dist.dir}/${app.name}.ear"
+             appxml="${resources.dir}/META-INF/application.xml">
+            <fileset dir="${dist.dir}">
+                <include name="${app.name}-ejb.jar"/>
+                <include name="${app.name}-web.war"/>
+            </fileset>
+        </ear>
+        <echo message="========================================="/>
+        <echo message="EAR generado: ${dist.dir}/${app.name}.ear"/>
+        <echo message="Version: ${app.version}"/>
+        <echo message="========================================="/>
+    </target>
+
+    <target name="deploy" depends="ear" description="Despliega el EAR en JBoss local">
+        <copy file="${dist.dir}/${app.name}.ear"
+              todir="${jboss.deploy}"/>
+        <echo message="Aplicacion desplegada en JBoss: ${jboss.deploy}/${app.name}.ear"/>
+    </target>
+
+    <target name="all" depends="clean,compile,test,ear"
+            description="Realiza el ciclo completo: clean, compile, test, ear"/>
+
+</project>

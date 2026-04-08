@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Empleador.
+  Tabla: GISS_EMPLEADORES
+  Clave primaria: CCC (Código Cuenta Cotización, asignado)
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.empleadores.model">
+
+    <class name="Empleador" table="GISS_EMPLEADORES" optimistic-lock="version">
+
+        <!-- CCC como clave primaria asignada: PP-RRRR-NNNNNNNNNN-CC -->
+        <id name="ccc" column="CCC" type="string" length="20">
+            <generator class="assigned"/>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- Datos de identificación -->
+        <property name="razonSocial"        column="RAZON_SOCIAL"           type="string" length="150" not-null="true"/>
+        <property name="nif"                column="NIF"                    type="string" length="15"  not-null="true"/>
+
+        <!-- Domicilio social -->
+        <property name="domicilio"          column="DOMICILIO"              type="string" length="200"/>
+        <property name="municipio"          column="MUNICIPIO"              type="string" length="100"/>
+        <property name="codigoPostal"       column="CODIGO_POSTAL"          type="string" length="5"/>
+        <property name="provincia"          column="PROVINCIA"              type="string" length="50"/>
+        <property name="codigoProvincia"    column="CODIGO_PROVINCIA"       type="string" length="2"/>
+
+        <!-- Contacto -->
+        <property name="telefono"           column="TELEFONO"               type="string" length="15"/>
+        <property name="email"              column="EMAIL"                  type="string" length="100"/>
+
+        <!-- Clasificación -->
+        <!-- Código CNAE (Clasificación Nacional de Actividades Económicas) -->
+        <property name="cnae"               column="CNAE"                   type="string" length="4"/>
+        <property name="regimen"            column="REGIMEN"                type="string" length="20"/>
+
+        <!-- Datos laborales -->
+        <property name="numTrabajadores"    column="NUM_TRABAJADORES"       type="integer"/>
+
+        <!-- Estado -->
+        <!-- ACTIVO | BAJA | SUSPENDIDO -->
+        <property name="estado"             column="ESTADO"                 type="string" length="15" not-null="true"/>
+        <property name="fechaAlta"          column="FECHA_ALTA"             type="date"/>
+        <property name="fechaBaja"          column="FECHA_BAJA"             type="date"/>
+        <property name="motivoBaja"         column="MOTIVO_BAJA"            type="string" length="200"/>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"          column="FECHA_CREACION"     type="timestamp" not-null="true"/>
+        <property name="fechaModificacion"      column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"        column="USUARIO_CREACION"   type="string"    length="50"/>
+        <property name="usuarioModificacion"    column="USUARIO_MODIFICACION" type="string"  length="50"/>
+
+    </class>
+
+</hibernate-mapping>

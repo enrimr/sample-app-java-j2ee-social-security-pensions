@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1.3//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1_3.dtd">
+
+<!--
+  Reglas de validación del lado del servidor para los ActionForms de GISS.
+  Complementa las validaciones JavaScript del lado del cliente.
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<form-validation>
+
+    <formset>
+
+        <!-- Validación del formulario de login -->
+        <form name="loginForm">
+            <field property="login" depends="required,maxlength">
+                <arg0 key="label.login"/>
+                <var>
+                    <var-name>maxlength</var-name>
+                    <var-value>50</var-value>
+                </var>
+            </field>
+            <field property="password" depends="required,maxlength">
+                <arg0 key="label.password"/>
+                <var>
+                    <var-name>maxlength</var-name>
+                    <var-value>50</var-value>
+                </var>
+            </field>
+        </form>
+
+        <!-- Validación del formulario de alta de afiliado -->
+        <form name="afiliadoForm">
+            <field property="nif" depends="required,mask">
+                <arg0 key="label.nif"/>
+                <var>
+                    <var-name>mask</var-name>
+                    <var-value>^([0-9]{8}[A-Za-z]|[XYZxyz][0-9]{7}[A-Za-z])$</var-value>
+                </var>
+            </field>
+            <field property="nombre" depends="required,maxlength">
+                <arg0 key="label.nombre"/>
+                <var>
+                    <var-name>maxlength</var-name>
+                    <var-value>60</var-value>
+                </var>
+            </field>
+            <field property="apellido1" depends="required,maxlength">
+                <arg0 key="label.apellido1"/>
+                <var>
+                    <var-name>maxlength</var-name>
+                    <var-value>60</var-value>
+                </var>
+            </field>
+            <field property="fechaNacimiento" depends="required,date">
+                <arg0 key="label.fechaNacimiento"/>
+                <var>
+                    <var-name>datePatternStrict</var-name>
+                    <var-value>dd/MM/yyyy</var-value>
+                </var>
+            </field>
+            <field property="codigoPostal" depends="mask">
+                <arg0 key="label.cp"/>
+                <var>
+                    <var-name>mask</var-name>
+                    <var-value>^[0-9]{5}$</var-value>
+                </var>
+            </field>
+            <field property="iban" depends="mask">
+                <arg0 key="label.iban"/>
+                <var>
+                    <var-name>mask</var-name>
+                    <var-value>^(ES[0-9]{22})?$</var-value>
+                </var>
+            </field>
+            <field property="email" depends="email">
+                <arg0 key="label.email"/>
+            </field>
+        </form>
+
+        <!-- Validación del formulario de solicitud de pensión -->
+        <form name="pensionForm">
+            <field property="nss" depends="required,mask">
+                <arg0 key="label.nss"/>
+                <var>
+                    <var-name>mask</var-name>
+                    <var-value>^[0-9]{12}$</var-value>
+                </var>
+            </field>
+            <field property="tipoPension" depends="required">
+                <arg0 key="label.tipoPension"/>
+            </field>
+        </form>
+
+    </formset>
+
+</form-validation>

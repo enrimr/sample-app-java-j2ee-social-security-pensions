@@ -1,0 +1,400 @@
+/*
+ * Hoja de estilos principal para GISS
+ * Gestion Integral de la Seguridad Social
+ * Estilo corporativo Seguridad Social Espanola (2008)
+ *
+ * @author GISS Development Team
+ * @version 1.0
+ * @since 2008
+ */
+
+/* Reset basico */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #333333;
+    background-color: #f0f0f0;
+}
+
+/* Cabecera */
+#header {
+    background-color: #003087;
+    color: white;
+    padding: 5px;
+    border-bottom: 3px solid #CC0000;
+}
+
+.tituloApp {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}
+
+.infoUsuario {
+    font-size: 11px;
+    color: #ccddff;
+}
+
+.enlaceCerrar {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.enlaceCerrar:hover {
+    text-decoration: underline;
+}
+
+/* Contenedor principal */
+#contenedor {
+    display: table;
+    width: 100%;
+}
+
+/* Menu lateral */
+#menuLateral {
+    display: table-cell;
+    width: 180px;
+    vertical-align: top;
+    background-color: #e8edf5;
+    border-right: 1px solid #ccc;
+    padding: 10px;
+}
+
+.menuSeccion {
+    margin-bottom: 10px;
+}
+
+.menuTitulo {
+    display: block;
+    background-color: #003087;
+    color: white;
+    padding: 4px 6px;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.menuItems {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menuItems li {
+    border-bottom: 1px dotted #ccc;
+}
+
+.menuItems li a {
+    display: block;
+    padding: 4px 8px;
+    color: #003087;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.menuItems li a:hover {
+    background-color: #c0d0f0;
+    text-decoration: underline;
+}
+
+/* Contenido principal */
+#contenidoPrincipal {
+    display: table-cell;
+    vertical-align: top;
+    padding: 15px;
+    background-color: white;
+}
+
+#contenidoPrincipal h2 {
+    color: #003087;
+    border-bottom: 2px solid #003087;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* Footer */
+#footer {
+    background-color: #003087;
+    color: #ccddff;
+    text-align: center;
+    padding: 5px;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+/* Formularios */
+.formGiss {
+    width: 100%;
+}
+
+fieldset {
+    border: 1px solid #003087;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+legend {
+    color: #003087;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.formTable {
+    width: 100%;
+}
+
+.labelCell {
+    width: 200px;
+    text-align: right;
+    padding-right: 10px;
+    vertical-align: middle;
+}
+
+.inputCell {
+    vertical-align: middle;
+}
+
+.inputText {
+    border: 1px solid #999;
+    padding: 3px;
+    font-size: 12px;
+}
+
+.inputTextLargo {
+    border: 1px solid #999;
+    padding: 3px;
+    font-size: 12px;
+    width: 400px;
+}
+
+.textArea {
+    border: 1px solid #999;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.selectGiss {
+    border: 1px solid #999;
+    padding: 2px;
+    font-size: 12px;
+}
+
+.ayuda {
+    color: #666;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.obligatorio {
+    color: #CC0000;
+    font-weight: bold;
+}
+
+/* Botones */
+.botones {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ccc;
+}
+
+.botonPrincipal {
+    background-color: #003087;
+    color: white;
+    border: 1px solid #001a5c;
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botonPrincipal:hover {
+    background-color: #0040bb;
+}
+
+.botonSecundario {
+    background-color: #e0e0e0;
+    color: #333;
+    border: 1px solid #aaa;
+    padding: 5px 15px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.botonAcceder {
+    background-color: #003087;
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 200px;
+}
+
+/* Mensajes */
+.mensajeConfirmacion {
+    background-color: #d4edda;
+    border: 1px solid #28a745;
+    color: #155724;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.mensajeError {
+    background-color: #f8d7da;
+    border: 1px solid #dc3545;
+    color: #721c24;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.mensajeInfo {
+    background-color: #d1ecf1;
+    border: 1px solid #17a2b8;
+    color: #0c5460;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* Tablas de listado */
+.tablaListado {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tablaListado .cabecera {
+    background-color: #003087;
+    color: white;
+}
+
+.tablaListado .cabecera th {
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.tablaListado .filaImpar {
+    background-color: #ffffff;
+}
+
+.tablaListado .filaPar {
+    background-color: #f0f4ff;
+}
+
+.tablaListado td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Estados coloreados */
+.estadoActivo   { color: #28a745; font-weight: bold; }
+.estadoPausado  { color: #ffc107; font-weight: bold; }
+.estadoError    { color: #dc3545; font-weight: bold; }
+
+.tablaInfo {
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tablaInfo td {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+}
+
+/* LOGIN */
+.loginBody {
+    background-color: #003087;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#loginContainer {
+    background-color: white;
+    width: 500px;
+    margin: 50px auto;
+    border: 3px solid #CC0000;
+}
+
+#loginHeader {
+    background-color: #003087;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+#loginHeader h1 {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+#loginHeader h2 {
+    font-size: 12px;
+    color: #ccddff;
+    margin: 0;
+}
+
+#loginFormContainer {
+    padding: 25px;
+}
+
+#avisoSeguridad {
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: 8px;
+    font-size: 10px;
+    margin-top: 15px;
+    color: #856404;
+}
+
+#loginFooter {
+    background-color: #f5f5f5;
+    padding: 8px;
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+    border-top: 1px solid #ccc;
+}
+
+/* Informacion adicional */
+.informacion {
+    margin-top: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    font-size: 11px;
+}
+
+.informacion dt {
+    margin-top: 8px;
+}
+
+.informacion dd {
+    margin-left: 20px;
+    color: #555;
+}
+
+/* Batch */
+.botonBatch {
+    font-size: 11px;
+    padding: 3px 8px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.botonEjecutar  { background-color: #003087; color: white; border: 1px solid #001a5c; }
+.botonPausar    { background-color: #ffc107; color: #333; border: 1px solid #e0a800; }
+.botonReanudar  { background-color: #28a745; color: white; border: 1px solid #1e7e34; }
+
+.resumenEstado {
+    margin-top: 20px;
+}
+
+.seccion {
+    margin-top: 20px;
+}

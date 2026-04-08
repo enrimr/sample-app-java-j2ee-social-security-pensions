@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app
+    PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+    "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<!--
+  Descriptor de despliegue de la aplicacion GISS.
+  Gestion Integral de la Seguridad Social.
+
+  Servidor de aplicaciones: JBoss 4.2.3.GA
+  Contenedor web: JBoss Tomcat 5.5 embebido
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<web-app>
+
+    <display-name>GISS - Gestion Integral Seguridad Social</display-name>
+    <description>Sistema de gestion de pensiones, afiliados y pagos de la Seguridad Social</description>
+
+    <!-- =========================================================== -->
+    <!-- PARAMETROS DE CONTEXTO                                       -->
+    <!-- =========================================================== -->
+
+    <context-param>
+        <param-name>application.nombre</param-name>
+        <param-value>GISS - Gestion Integral Seguridad Social</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>application.version</param-name>
+        <param-value>1.0.0</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>application.entorno</param-name>
+        <param-value>PRODUCCION</param-value>
+    </context-param>
+
+    <!-- =========================================================== -->
+    <!-- FILTROS                                                      -->
+    <!-- =========================================================== -->
+
+    <!-- Filtro de codificacion de caracteres -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>ISO-8859-1</param-value>
+        </init-param>
+        <init-param>
+            <param-name>forceEncoding</param-name>
+            <param-value>true</param-value>
+        </init-param>
+    </filter>
+
+    <!-- Filtro de seguridad GISS -->
+    <filter>
+        <filter-name>SeguridadFilter</filter-name>
+        <filter-class>com.segsocial.giss.seguridad.filter.SeguridadFilter</filter-class>
+    </filter>
+
+    <!-- Mapeo de filtros -->
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>SeguridadFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- =========================================================== -->
+    <!-- LISTENERS                                                    -->
+    <!-- =========================================================== -->
+
+    <!-- Inicializador del Quartz Scheduler para jobs batch -->
+    <listener>
+        <listener-class>com.segsocial.giss.batch.scheduler.QuartzSchedulerManager</listener-class>
+    </listener>
+
+    <!-- =========================================================== -->
+    <!-- SERVLET PRINCIPAL - STRUTS ActionServlet                    -->
+    <!-- =========================================================== -->
+
+    <servlet>
+        <servlet-name>action</servlet-name>
+        <servlet-class>org.apache.struts.action.ActionServlet</servlet-class>
+        <init-param>
+            <param-name>config</param-name>
+            <param-value>/WEB-INF/struts-config.xml</param-value>
+        </init-param>
+        <init-param>
+            <param-name>debug</param-name>
+            <param-value>2</param-value>
+        </init-param>
+        <init-param>
+            <param-name>detail</param-name>
+            <param-value>2</param-value>
+        </init-param>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+
+    <!-- Mapeo del ActionServlet de Struts -->
+    <servlet-mapping>
+        <servlet-name>action</servlet-name>
+        <url-pattern>*.do</url-pattern>
+    </servlet-mapping>
+
+    <!-- =========================================================== -->
+    <!-- CONFIGURACION DE SESION                                     -->
+    <!-- =========================================================== -->
+
+    <session-config>
+        <!-- Timeout de sesion: 30 minutos de inactividad -->
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- =========================================================== -->
+    <!-- PAGINAS DE BIENVENIDA                                       -->
+    <!-- =========================================================== -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- =========================================================== -->
+    <!-- PAGINAS DE ERROR                                            -->
+    <!-- =========================================================== -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/common/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/jsp/seguridad/accesoDenegado.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/common/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/jsp/common/error.jsp</location>
+    </error-page>
+
+    <!-- =========================================================== -->
+    <!-- TIPOS MIME                                                   -->
+    <!-- =========================================================== -->
+
+    <mime-mapping>
+        <extension>pdf</extension>
+        <mime-type>application/pdf</mime-type>
+    </mime-mapping>
+
+    <!-- =========================================================== -->
+    <!-- REFERENCIAS A RECURSOS JNDI                                 -->
+    <!-- =========================================================== -->
+
+    <!-- DataSource Oracle -->
+    <resource-ref>
+        <description>DataSource Oracle para GISS</description>
+        <res-ref-name>jdbc/GissDS</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+
+    <!-- Sesion JavaMail SMTP -->
+    <resource-ref>
+        <description>Sesion JavaMail para notificaciones</description>
+        <res-ref-name>mail/GissMail</res-ref-name>
+        <res-type>javax.mail.Session</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+
+    <!-- JMS Connection Factory -->
+    <resource-ref>
+        <description>JMS Connection Factory</description>
+        <res-ref-name>jms/GissConnectionFactory</res-ref-name>
+        <res-type>javax.jms.QueueConnectionFactory</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+
+    <!-- =========================================================== -->
+    <!-- REFERENCIAS EJB                                             -->
+    <!-- =========================================================== -->
+
+    <ejb-local-ref>
+        <ejb-ref-name>ejb/AfiliadoBean</ejb-ref-name>
+        <ejb-ref-type>Session</ejb-ref-type>
+        <local-home>com.segsocial.giss.afiliados.ejb.AfiliadoLocalHome</local-home>
+        <local>com.segsocial.giss.afiliados.ejb.AfiliadoLocal</local>
+    </ejb-local-ref>
+
+    <ejb-local-ref>
+        <ejb-ref-name>ejb/PensionBean</ejb-ref-name>
+        <ejb-ref-type>Session</ejb-ref-type>
+        <local-home>com.segsocial.giss.pensiones.ejb.PensionLocalHome</local-home>
+        <local>com.segsocial.giss.pensiones.ejb.PensionLocal</local>
+    </ejb-local-ref>
+
+    <ejb-local-ref>
+        <ejb-ref-name>ejb/SeguridadBean</ejb-ref-name>
+        <ejb-ref-type>Session</ejb-ref-type>
+        <local-home>com.segsocial.giss.seguridad.ejb.SeguridadLocalHome</local-home>
+        <local>com.segsocial.giss.seguridad.ejb.SeguridadLocal</local>
+    </ejb-local-ref>
+
+</web-app>

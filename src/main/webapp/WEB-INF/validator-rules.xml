@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1.3//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1_3.dtd">
+
+<!--
+  Reglas estándar de Commons Validator para GISS.
+  Incluye las reglas básicas (required, mask, email, date, etc.)
+  más algunas reglas específicas del dominio español.
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<form-validation>
+
+    <global>
+
+        <validator name="required"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateRequired"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   msg="errors.required"/>
+
+        <validator name="maxlength"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateMaxLength"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.maxlength"/>
+
+        <validator name="minlength"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateMinLength"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.minlength"/>
+
+        <validator name="mask"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateMask"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.invalid"/>
+
+        <validator name="email"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateEmail"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.email"/>
+
+        <validator name="date"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateDate"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.date"
+                   jsFunctionName="validateDate"/>
+
+        <validator name="integer"
+                   classname="org.apache.struts.validator.FieldChecks"
+                   method="validateInteger"
+                   methodParams="java.lang.Object,
+                                 org.apache.commons.validator.ValidatorAction,
+                                 org.apache.commons.validator.Field,
+                                 org.apache.struts.action.ActionMessages,
+                                 javax.servlet.http.HttpServletRequest"
+                   depends=""
+                   msg="errors.integer"/>
+
+    </global>
+
+</form-validation>

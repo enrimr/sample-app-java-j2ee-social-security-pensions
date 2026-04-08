@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jboss-web PUBLIC
+    "-//JBoss//DTD Web Application 2.4//EN"
+    "http://www.jboss.org/j2ee/dtds/jboss-web_4_0.dtd">
+
+<!--
+  Descriptor de despliegue JBoss específico para el módulo web GISS.
+  Mapea los resource-ref definidos en web.xml a los recursos JNDI reales de JBoss.
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<jboss-web>
+
+    <context-root>/giss</context-root>
+
+    <!-- DataSource Oracle para persistencia Hibernate -->
+    <resource-ref>
+        <res-ref-name>jdbc/GissDS</res-ref-name>
+        <jndi-name>java:/GissDS</jndi-name>
+    </resource-ref>
+
+    <!-- Session JavaMail para envío de notificaciones -->
+    <resource-ref>
+        <res-ref-name>mail/GissMail</res-ref-name>
+        <jndi-name>java:/Mail</jndi-name>
+    </resource-ref>
+
+    <!-- Fábrica de conexiones JMS -->
+    <resource-ref>
+        <res-ref-name>jms/GissConnectionFactory</res-ref-name>
+        <jndi-name>ConnectionFactory</jndi-name>
+    </resource-ref>
+
+</jboss-web>

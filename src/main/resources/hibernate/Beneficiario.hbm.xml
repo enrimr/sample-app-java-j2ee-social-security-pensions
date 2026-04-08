@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Beneficiario.
+  Tabla: GISS_BENEFICIARIOS
+  Secuencia Oracle: SEQ_BENEFICIARIOS
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.beneficiarios.model">
+
+    <class name="Beneficiario" table="GISS_BENEFICIARIOS" optimistic-lock="version">
+
+        <id name="id" column="ID_BENEFICIARIO" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_BENEFICIARIOS</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- NSS del asegurado del que deriva la pensión (causante) -->
+        <property name="nssAsegurado"       column="NSS_ASEGURADO"          type="string" length="12" not-null="true"/>
+
+        <!-- ID de la pensión derivada (viudedad/orfandad) -->
+        <property name="pensionId"          column="ID_PENSION"             type="long"/>
+
+        <!-- Datos personales del beneficiario -->
+        <property name="nif"                column="NIF"                    type="string" length="15" not-null="true"/>
+        <property name="nombre"             column="NOMBRE"                 type="string" length="60" not-null="true"/>
+        <property name="apellido1"          column="APELLIDO1"              type="string" length="60" not-null="true"/>
+        <property name="apellido2"          column="APELLIDO2"              type="string" length="60"/>
+        <property name="fechaNacimiento"    column="FECHA_NACIMIENTO"       type="date"   not-null="true"/>
+
+        <!-- Vínculo con el causante -->
+        <!-- CONYUGE | HIJO | HUERFANO | PADRE | HERMANO -->
+        <property name="tipoVinculo"        column="TIPO_VINCULO"           type="string" length="20" not-null="true"/>
+
+        <!-- Porcentaje de la pensión base que corresponde a este beneficiario -->
+        <property name="porcentajePension"  column="PORCENTAJE_PENSION"     type="big_decimal" precision="5" scale="2"/>
+
+        <!-- IBAN para el pago -->
+        <property name="iban"               column="IBAN"                   type="string" length="24"/>
+
+        <!-- Estado del beneficiario -->
+        <!-- ACTIVO | BAJA | BAJA_MAYORÍA_EDAD | BAJA_DEFUNCION -->
+        <property name="estado"             column="ESTADO"                 type="string" length="25" not-null="true"/>
+
+        <!-- Fechas de vigencia -->
+        <property name="fechaAlta"          column="FECHA_ALTA"             type="date"/>
+        <property name="fechaBaja"          column="FECHA_BAJA"             type="date"/>
+        <property name="motivoBaja"         column="MOTIVO_BAJA"            type="string" length="200"/>
+
+        <!-- Datos escolares (para orfandad hasta 22 años si estudia) -->
+        <property name="estudiosActivos"    column="ESTUDIOS_ACTIVOS"       type="boolean"/>
+        <property name="centroEstudios"     column="CENTRO_ESTUDIOS"        type="string" length="200"/>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"          column="FECHA_CREACION"     type="timestamp" not-null="true"/>
+        <property name="fechaModificacion"      column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"        column="USUARIO_CREACION"   type="string"    length="50"/>
+        <property name="usuarioModificacion"    column="USUARIO_MODIFICACION" type="string"  length="50"/>
+
+    </class>
+
+</hibernate-mapping>

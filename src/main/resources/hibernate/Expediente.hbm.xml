@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Expediente.
+  Tabla: GISS_EXPEDIENTES
+  Secuencia Oracle: SEQ_EXPEDIENTES
+
+  Número de expediente formato: YYYY-PP-NNNNNN
+    YYYY = año
+    PP   = código de provincia
+    NNNNNN = número secuencial
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.pensiones.model">
+
+    <class name="Expediente" table="GISS_EXPEDIENTES" optimistic-lock="version">
+
+        <id name="id" column="ID_EXPEDIENTE" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_EXPEDIENTES</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- Número único de expediente: YYYY-PP-NNNNNN -->
+        <property name="numeroExpediente"   column="NUMERO_EXPEDIENTE"      type="string" length="20" not-null="true"/>
+
+        <!-- NSS del solicitante -->
+        <property name="nss"                column="NSS"                    type="string" length="12" not-null="true"/>
+
+        <!-- Tipo de pensión solicitada -->
+        <!-- JUBILACION | INVALIDEZ | VIUDEDAD | ORFANDAD -->
+        <property name="tipoPension"        column="TIPO_PENSION"           type="string" length="20" not-null="true"/>
+
+        <!-- Estado del expediente -->
+        <!-- EN_TRAMITE | PENDIENTE_DOCUMENTACION | RESUELTA_APROBADA | RESUELTA_DENEGADA | ARCHIVADA -->
+        <property name="estado"             column="ESTADO"                 type="string" length="30" not-null="true"/>
+
+        <!-- ID de la pensión creada tras aprobación (null si pendiente o denegada) -->
+        <property name="pensionId"          column="ID_PENSION"             type="long"/>
+
+        <!-- Motivo de solicitud -->
+        <property name="motivoSolicitud"    column="MOTIVO_SOLICITUD"       type="string" length="2000"/>
+
+        <!-- Resolución -->
+        <property name="funcionarioResolutor"  column="FUNCIONARIO_RESOLUTOR"  type="string" length="50"/>
+        <property name="fechaResolucion"       column="FECHA_RESOLUCION"       type="date"/>
+        <property name="observacionesResolucion" column="OBSERVACIONES_RESOLUCION" type="string" length="2000"/>
+
+        <!-- Fechas clave del expediente -->
+        <property name="fechaSolicitud"     column="FECHA_SOLICITUD"        type="date"       not-null="true"/>
+        <property name="fechaLimiteResolucion" column="FECHA_LIMITE_RESOLUCION" type="date"/>
+
+        <!-- Lista de estados históricos (tabla auxiliar) -->
+        <list name="historialEstados" table="GISS_EXPEDIENTE_ESTADOS" lazy="true" cascade="all">
+            <key column="ID_EXPEDIENTE"/>
+            <index column="ORDEN"/>
+            <element column="ESTADO_HISTORICO" type="string" length="100"/>
+        </list>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"          column="FECHA_CREACION"     type="timestamp" not-null="true"/>
+        <property name="fechaModificacion"      column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"        column="USUARIO_CREACION"   type="string"    length="50"/>
+        <property name="usuarioModificacion"    column="USUARIO_MODIFICACION" type="string"  length="50"/>
+
+    </class>
+
+</hibernate-mapping>

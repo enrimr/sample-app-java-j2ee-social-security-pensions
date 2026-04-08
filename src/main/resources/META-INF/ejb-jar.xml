@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC
+    "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN"
+    "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+
+<!--
+  Descriptor de despliegue EJB para la aplicación GISS.
+  Define todos los Session Beans y Message-Driven Beans con sus
+  atributos de transacción y referencias a recursos.
+
+  Arquitectura: EJB 2.x Stateless Session Beans + 1 MDB
+  Contenedor destino: JBoss 4.2.3.GA
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<ejb-jar>
+
+    <description>GISS - Gestion Integral de la Seguridad Social - EJB Module</description>
+    <display-name>giss-ejb</display-name>
+
+    <enterprise-beans>
+
+        <!-- ============================================================ -->
+        <!-- AFILIADOS                                                     -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion de afiliados a la Seguridad Social</description>
+            <ejb-name>AfiliadoBean</ejb-name>
+            <local-home>com.segsocial.giss.afiliados.ejb.AfiliadoLocalHome</local-home>
+            <local>com.segsocial.giss.afiliados.ejb.AfiliadoLocal</local>
+            <ejb-class>com.segsocial.giss.afiliados.ejb.AfiliadoBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- PENSIONES                                                     -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion del ciclo de vida de pensiones</description>
+            <ejb-name>PensionBean</ejb-name>
+            <local-home>com.segsocial.giss.pensiones.ejb.PensionLocalHome</local-home>
+            <local>com.segsocial.giss.pensiones.ejb.PensionLocal</local>
+            <ejb-class>com.segsocial.giss.pensiones.ejb.PensionBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <session>
+            <description>EJB de calculo de importes de pensiones segun legislacion 2008</description>
+            <ejb-name>CalculoPensionBean</ejb-name>
+            <local-home>com.segsocial.giss.pensiones.ejb.CalculoPensionLocalHome</local-home>
+            <local>com.segsocial.giss.pensiones.ejb.CalculoPensionLocal</local>
+            <ejb-class>com.segsocial.giss.pensiones.ejb.CalculoPensionBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- PAGOS                                                         -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion de pagos de nomina via CICS/COBOL</description>
+            <ejb-name>PagoBean</ejb-name>
+            <local-home>com.segsocial.giss.pagos.ejb.PagoLocalHome</local-home>
+            <local>com.segsocial.giss.pagos.ejb.PagoLocal</local>
+            <ejb-class>com.segsocial.giss.pagos.ejb.PagoBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- COTIZACIONES                                                  -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion del historial de cotizaciones</description>
+            <ejb-name>CotizacionBean</ejb-name>
+            <local-home>com.segsocial.giss.cotizaciones.ejb.CotizacionLocalHome</local-home>
+            <local>com.segsocial.giss.cotizaciones.ejb.CotizacionLocal</local>
+            <ejb-class>com.segsocial.giss.cotizaciones.ejb.CotizacionBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- BENEFICIARIOS                                                 -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion de beneficiarios (viudedad/orfandad)</description>
+            <ejb-name>BeneficiarioBean</ejb-name>
+            <local-home>com.segsocial.giss.beneficiarios.ejb.BeneficiarioLocalHome</local-home>
+            <local>com.segsocial.giss.beneficiarios.ejb.BeneficiarioLocal</local>
+            <ejb-class>com.segsocial.giss.beneficiarios.ejb.BeneficiarioBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- EMPLEADORES                                                   -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de gestion de empleadores y CCCs</description>
+            <ejb-name>EmpleadorBean</ejb-name>
+            <local-home>com.segsocial.giss.empleadores.ejb.EmpleadorLocalHome</local-home>
+            <local>com.segsocial.giss.empleadores.ejb.EmpleadorLocal</local>
+            <ejb-class>com.segsocial.giss.empleadores.ejb.EmpleadorBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- NOTIFICACIONES                                                -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de envio de notificaciones por email a los afiliados</description>
+            <ejb-name>NotificacionBean</ejb-name>
+            <local-home>com.segsocial.giss.notificaciones.ejb.NotificacionLocalHome</local-home>
+            <local>com.segsocial.giss.notificaciones.ejb.NotificacionLocal</local>
+            <ejb-class>com.segsocial.giss.notificaciones.ejb.NotificacionBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- SEGURIDAD                                                     -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de autenticacion y control de acceso</description>
+            <ejb-name>SeguridadBean</ejb-name>
+            <local-home>com.segsocial.giss.seguridad.ejb.SeguridadLocalHome</local-home>
+            <local>com.segsocial.giss.seguridad.ejb.SeguridadLocal</local>
+            <ejb-class>com.segsocial.giss.seguridad.ejb.SeguridadBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- AUDITORIA                                                     -->
+        <!-- ============================================================ -->
+
+        <session>
+            <description>EJB de auditoria de operaciones - usa REQUIRES_NEW</description>
+            <ejb-name>AuditoriaBean</ejb-name>
+            <local-home>com.segsocial.giss.auditoria.ejb.AuditoriaLocalHome</local-home>
+            <local>com.segsocial.giss.auditoria.ejb.AuditoriaLocal</local>
+            <ejb-class>com.segsocial.giss.auditoria.ejb.AuditoriaBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+
+        <!-- ============================================================ -->
+        <!-- MESSAGE-DRIVEN BEAN: PAGO ASÍNCRONO                          -->
+        <!-- ============================================================ -->
+
+        <message-driven>
+            <description>MDB para procesamiento asíncrono de pagos de nómina via JMS</description>
+            <ejb-name>PagoMessageBean</ejb-name>
+            <ejb-class>com.segsocial.giss.jms.PagoMessageBean</ejb-class>
+            <transaction-type>Container</transaction-type>
+            <message-driven-destination>
+                <destination-type>javax.jms.Queue</destination-type>
+            </message-driven-destination>
+        </message-driven>
+
+    </enterprise-beans>
+
+    <!-- ============================================================ -->
+    <!-- CONTENEDOR DE TRANSACCIONES                                  -->
+    <!-- ============================================================ -->
+
+    <assembly-descriptor>
+
+        <!-- Afiliados: escrituras con REQUIRED, lecturas con SUPPORTS -->
+        <container-transaction>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>darAlta</method-name>
+            </method>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>darBaja</method-name>
+            </method>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>modificarAfiliado</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>buscarPorNss</method-name>
+            </method>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>buscarPorNif</method-name>
+            </method>
+            <method>
+                <ejb-name>AfiliadoBean</ejb-name>
+                <method-name>buscarPorMunicipio</method-name>
+            </method>
+            <trans-attribute>Supports</trans-attribute>
+        </container-transaction>
+
+        <!-- Pensiones: todas las operaciones con REQUIRED -->
+        <container-transaction>
+            <method>
+                <ejb-name>PensionBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <!-- CalculoPension: solo lectura, SUPPORTS -->
+        <container-transaction>
+            <method>
+                <ejb-name>CalculoPensionBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Supports</trans-attribute>
+        </container-transaction>
+
+        <!-- Pagos: REQUIRED para procesarPago (llama a CICS) -->
+        <container-transaction>
+            <method>
+                <ejb-name>PagoBean</ejb-name>
+                <method-name>procesarPago</method-name>
+            </method>
+            <method>
+                <ejb-name>PagoBean</ejb-name>
+                <method-name>anularPago</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>PagoBean</ejb-name>
+                <method-name>buscar*</method-name>
+            </method>
+            <trans-attribute>Supports</trans-attribute>
+        </container-transaction>
+
+        <!-- Auditoria: REQUIRES_NEW - siempre en tx propia para sobrevivir rollbacks -->
+        <container-transaction>
+            <method>
+                <ejb-name>AuditoriaBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>RequiresNew</trans-attribute>
+        </container-transaction>
+
+        <!-- Todos los demás EJBs: REQUIRED por defecto -->
+        <container-transaction>
+            <method>
+                <ejb-name>CotizacionBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>BeneficiarioBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>EmpleadorBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>NotificacionBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <container-transaction>
+            <method>
+                <ejb-name>SeguridadBean</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+        <!-- MDB Pagos: REQUIRED -->
+        <container-transaction>
+            <method>
+                <ejb-name>PagoMessageBean</ejb-name>
+                <method-name>onMessage</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+
+    </assembly-descriptor>
+
+</ejb-jar>

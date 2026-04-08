@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<!--
+  Configuracion de Struts 1.3 para la aplicacion GISS.
+  Define todos los formularios, acciones y navegacion.
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<struts-config>
+
+    <!-- =========================================================== -->
+    <!-- FORM BEANS                                                   -->
+    <!-- =========================================================== -->
+    <form-beans>
+
+        <!-- Seguridad -->
+        <form-bean name="loginForm"
+                   type="com.segsocial.giss.seguridad.form.LoginForm"/>
+
+        <!-- Afiliados -->
+        <form-bean name="afiliadoForm"
+                   type="com.segsocial.giss.afiliados.form.AfiliadoForm"/>
+
+        <!-- Pensiones -->
+        <form-bean name="pensionForm"
+                   type="com.segsocial.giss.pensiones.form.PensionForm"/>
+
+        <form-bean name="resolucionForm"
+                   type="com.segsocial.giss.pensiones.form.ResolucionForm"/>
+
+        <!-- Pagos -->
+        <form-bean name="pagoForm"
+                   type="com.segsocial.giss.pagos.form.PagoForm"/>
+
+        <!-- Cotizaciones -->
+        <form-bean name="cotizacionForm"
+                   type="com.segsocial.giss.cotizaciones.form.CotizacionForm"/>
+
+        <!-- Beneficiarios -->
+        <form-bean name="beneficiarioForm"
+                   type="com.segsocial.giss.beneficiarios.form.BeneficiarioForm"/>
+
+        <!-- Empleadores -->
+        <form-bean name="empleadorForm"
+                   type="com.segsocial.giss.empleadores.form.EmpleadorForm"/>
+
+        <!-- Expedientes -->
+        <form-bean name="expedienteForm"
+                   type="com.segsocial.giss.expedientes.form.ExpedienteForm"/>
+
+    </form-beans>
+
+    <!-- =========================================================== -->
+    <!-- ACTION MAPPINGS                                             -->
+    <!-- =========================================================== -->
+    <action-mappings>
+
+        <!-- ==================== SEGURIDAD ======================== -->
+        <action path="/seguridad/login"
+                type="com.segsocial.giss.seguridad.action.LoginAction"
+                name="loginForm"
+                scope="request"
+                validate="true"
+                input="/jsp/seguridad/login.jsp">
+            <forward name="exito"     path="/jsp/common/menu.jsp"/>
+            <forward name="fracaso"   path="/jsp/seguridad/login.jsp"/>
+            <forward name="bloqueado" path="/jsp/seguridad/login.jsp"/>
+        </action>
+
+        <action path="/seguridad/logout"
+                type="com.segsocial.giss.seguridad.action.LogoutAction">
+            <forward name="exito" path="/jsp/seguridad/login.jsp"/>
+        </action>
+
+        <!-- ==================== AFILIADOS ======================== -->
+        <action path="/afiliados/alta"
+                type="com.segsocial.giss.afiliados.action.AltaAfiliadoAction"
+                name="afiliadoForm"
+                scope="request"
+                validate="true"
+                input="/jsp/afiliados/altaAfiliado.jsp">
+            <forward name="confirmacion" path="/jsp/afiliados/altaAfiliado.jsp"
+                     redirect="false"/>
+            <forward name="fracaso"      path="/jsp/afiliados/altaAfiliado.jsp"/>
+        </action>
+
+        <action path="/afiliados/baja"
+                type="com.segsocial.giss.afiliados.action.BajaAfiliadoAction"
+                name="afiliadoForm"
+                scope="request"
+                validate="false"
+                input="/jsp/afiliados/bajaAfiliado.jsp">
+            <forward name="confirmacion" path="/jsp/afiliados/bajaAfiliado.jsp"/>
+            <forward name="fracaso"      path="/jsp/afiliados/bajaAfiliado.jsp"/>
+        </action>
+
+        <action path="/afiliados/modificacion"
+                type="com.segsocial.giss.afiliados.action.ModificacionAfiliadoAction"
+                name="afiliadoForm"
+                scope="request"
+                validate="false">
+            <forward name="mostrarFormulario" path="/jsp/afiliados/modificacionAfiliado.jsp"/>
+            <forward name="confirmacion"      path="/jsp/afiliados/resultadoAfiliado.jsp"/>
+            <forward name="fracaso"           path="/jsp/afiliados/modificacionAfiliado.jsp"/>
+        </action>
+
+        <action path="/afiliados/consulta"
+                type="com.segsocial.giss.afiliados.action.ConsultaAfiliadoAction"
+                name="afiliadoForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados"    path="/jsp/afiliados/resultadoAfiliado.jsp"/>
+            <forward name="noEncontrado"  path="/jsp/afiliados/consultaAfiliado.jsp"/>
+            <forward name="formulario"    path="/jsp/afiliados/consultaAfiliado.jsp"/>
+        </action>
+
+        <!-- ==================== PENSIONES ======================== -->
+        <action path="/pensiones/solicitar"
+                type="com.segsocial.giss.pensiones.action.SolicitarPensionAction"
+                name="pensionForm"
+                scope="request"
+                validate="true"
+                input="/jsp/pensiones/solicitarPension.jsp">
+            <forward name="confirmacion" path="/jsp/pensiones/detallePension.jsp"/>
+            <forward name="fracaso"      path="/jsp/pensiones/solicitarPension.jsp"/>
+        </action>
+
+        <action path="/pensiones/consulta"
+                type="com.segsocial.giss.pensiones.action.ConsultaPensionAction"
+                name="pensionForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados"  path="/jsp/pensiones/listadoPensiones.jsp"/>
+            <forward name="formulario"  path="/jsp/pensiones/consultaPension.jsp"/>
+        </action>
+
+        <action path="/pensiones/resolucion"
+                type="com.segsocial.giss.pensiones.action.ResolucionPensionAction"
+                name="resolucionForm"
+                scope="request"
+                validate="true"
+                input="/jsp/pensiones/resolucionPension.jsp">
+            <forward name="confirmacion" path="/jsp/pensiones/detallePension.jsp"/>
+            <forward name="fracaso"      path="/jsp/pensiones/resolucionPension.jsp"/>
+        </action>
+
+        <!-- ==================== PAGOS ============================ -->
+        <action path="/pagos/consulta"
+                type="com.segsocial.giss.pagos.action.ConsultaPagoAction"
+                name="pagoForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados" path="/jsp/pagos/historialPagos.jsp"/>
+            <forward name="formulario" path="/jsp/pagos/consultaPago.jsp"/>
+        </action>
+
+        <action path="/pagos/historial"
+                type="com.segsocial.giss.pagos.action.HistorialPagosAction"
+                name="pagoForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados" path="/jsp/pagos/historialPagos.jsp"/>
+        </action>
+
+        <!-- ==================== COTIZACIONES ===================== -->
+        <action path="/cotizaciones/consulta"
+                type="com.segsocial.giss.cotizaciones.action.ConsultaCotizacionAction"
+                name="cotizacionForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados" path="/jsp/cotizaciones/historialLaboral.jsp"/>
+            <forward name="formulario" path="/jsp/cotizaciones/consultaCotizacion.jsp"/>
+        </action>
+
+        <!-- ==================== BENEFICIARIOS ==================== -->
+        <action path="/beneficiarios/gestion"
+                type="com.segsocial.giss.beneficiarios.action.GestionBeneficiarioAction"
+                name="beneficiarioForm"
+                scope="request"
+                validate="false">
+            <forward name="listado"  path="/jsp/beneficiarios/listadoBeneficiarios.jsp"/>
+            <forward name="fracaso"  path="/jsp/beneficiarios/gestionBeneficiarios.jsp"/>
+        </action>
+
+        <!-- ==================== EMPLEADORES ====================== -->
+        <action path="/empleadores/gestion"
+                type="com.segsocial.giss.empleadores.action.GestionEmpleadorAction"
+                name="empleadorForm"
+                scope="request"
+                validate="false">
+            <forward name="listado"  path="/jsp/empleadores/listadoEmpleadores.jsp"/>
+            <forward name="fracaso"  path="/jsp/empleadores/gestionEmpleador.jsp"/>
+        </action>
+
+        <!-- ==================== EXPEDIENTES ====================== -->
+        <action path="/expedientes/abrir"
+                type="com.segsocial.giss.expedientes.action.AbrirExpedienteAction"
+                name="expedienteForm"
+                scope="request"
+                validate="true"
+                input="/jsp/expedientes/abrirExpediente.jsp">
+            <forward name="confirmacion" path="/jsp/expedientes/detalleExpediente.jsp"/>
+            <forward name="fracaso"      path="/jsp/expedientes/abrirExpediente.jsp"/>
+        </action>
+
+        <action path="/expedientes/consulta"
+                type="com.segsocial.giss.expedientes.action.ConsultaExpedienteAction"
+                name="expedienteForm"
+                scope="request"
+                validate="false">
+            <forward name="resultados" path="/jsp/expedientes/detalleExpediente.jsp"/>
+            <forward name="formulario" path="/jsp/expedientes/consultaExpediente.jsp"/>
+        </action>
+
+    </action-mappings>
+
+    <!-- =========================================================== -->
+    <!-- FUENTES DE MENSAJES                                         -->
+    <!-- =========================================================== -->
+    <message-resources
+        parameter="messages"
+        null="false"
+        key="org.apache.struts.action.MESSAGE"/>
+
+    <!-- =========================================================== -->
+    <!-- PLUGINS                                                     -->
+    <!-- =========================================================== -->
+
+    <!-- Plugin Validator para validacion declarativa -->
+    <plug-in className="org.apache.struts.validator.ValidatorPlugIn">
+        <set-property property="pathnames"
+                      value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml"/>
+    </plug-in>
+
+    <!-- Plugin Tiles para layout de paginas -->
+    <plug-in className="org.apache.struts.tiles.TilesPlugin">
+        <set-property property="definitions-config"
+                      value="/WEB-INF/tiles-defs.xml"/>
+        <set-property property="moduleAware" value="true"/>
+    </plug-in>
+
+</struts-config>

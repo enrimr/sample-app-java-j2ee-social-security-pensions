@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<!--
+  Configuracion de Hibernate 3.x para la aplicacion GISS.
+  Base de datos: Oracle 10g Express Edition (desarrollo) / Oracle 11g RAC (produccion)
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Configuracion de conexion a traves del DataSource JNDI del contenedor -->
+        <property name="hibernate.connection.datasource">java:/GissDS</property>
+
+        <!-- Dialecto Oracle 10g -->
+        <property name="hibernate.dialect">org.hibernate.dialect.Oracle10gDialect</property>
+
+        <!-- Estrategia de obtencion de conexion JTA (enlaza con transacciones del contenedor EJB) -->
+        <property name="hibernate.transaction.factory_class">
+            org.hibernate.transaction.JTATransactionFactory
+        </property>
+        <property name="hibernate.transaction.manager_lookup_class">
+            org.hibernate.transaction.JBossTransactionManagerLookup
+        </property>
+        <property name="hibernate.current_session_context_class">jta</property>
+
+        <!-- Configuracion del pool de conexiones (gestionado por el DataSource del servidor) -->
+        <property name="hibernate.connection.release_mode">after_statement</property>
+
+        <!-- SQL y logging -->
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">false</property>
+        <property name="hibernate.use_sql_comments">false</property>
+
+        <!-- Validacion del esquema al arrancar (no crea ni actualiza tablas en produccion) -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+
+        <!-- Cache de segundo nivel (EhCache) -->
+        <property name="hibernate.cache.provider_class">
+            org.hibernate.cache.EhCacheProvider
+        </property>
+        <property name="hibernate.cache.use_second_level_cache">true</property>
+        <property name="hibernate.cache.use_query_cache">true</property>
+
+        <!-- Tamano del batch para operaciones masivas en el job de nomina -->
+        <property name="hibernate.jdbc.batch_size">50</property>
+        <property name="hibernate.jdbc.fetch_size">50</property>
+
+        <!-- Estadisticas (activar solo en desarrollo para profiling) -->
+        <property name="hibernate.generate_statistics">false</property>
+
+        <!-- ============================================== -->
+        <!-- MAPEOS DE ENTIDADES                           -->
+        <!-- ============================================== -->
+
+        <mapping resource="hibernate/Afiliado.hbm.xml"/>
+        <mapping resource="hibernate/Pension.hbm.xml"/>
+        <mapping resource="hibernate/Expediente.hbm.xml"/>
+        <mapping resource="hibernate/Pago.hbm.xml"/>
+        <mapping resource="hibernate/Cotizacion.hbm.xml"/>
+        <mapping resource="hibernate/Beneficiario.hbm.xml"/>
+        <mapping resource="hibernate/Empleador.hbm.xml"/>
+        <mapping resource="hibernate/Notificacion.hbm.xml"/>
+        <mapping resource="hibernate/Usuario.hbm.xml"/>
+        <mapping resource="hibernate/AuditoriaRegistro.hbm.xml"/>
+
+    </session-factory>
+</hibernate-configuration>

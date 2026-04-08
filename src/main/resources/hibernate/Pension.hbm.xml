@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.segsocial.giss.pensiones.model">
+
+    <class name="Pension" table="GISS_PENSIONES">
+
+        <id name="id" column="ID_PENSION" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_PENSIONES</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <property name="nss"            column="NSS"              type="string"     length="12"  not-null="true"/>
+        <property name="nssCausante"    column="NSS_CAUSANTE"     type="string"     length="12"/>
+        <property name="tipoPension"    column="TIPO_PENSION"     type="string"     length="15"  not-null="true"/>
+        <property name="estado"         column="ESTADO"           type="string"     length="20"  not-null="true"/>
+
+        <property name="fechaSolicitud"       column="FECHA_SOLICITUD"        type="date"       not-null="true"/>
+        <property name="fechaInicioPrestacion" column="FECHA_INICIO_PREST"    type="date"/>
+        <property name="fechaResolucion"      column="FECHA_RESOLUCION"       type="date"/>
+        <property name="fechaSuspension"      column="FECHA_SUSPENSION"       type="date"/>
+
+        <property name="importeMensual"          column="IMPORTE_MENSUAL"         type="big_decimal" precision="12" scale="2"/>
+        <property name="baseReguladora"          column="BASE_REGULADORA"         type="big_decimal" precision="12" scale="2"/>
+        <property name="porcentajeContributivo"  column="PORCENTAJE_CONTRIBUTIVO" type="double"/>
+        <property name="anyosCotizados"          column="ANYOS_COTIZADOS"         type="integer"/>
+        <property name="mesesCotizados"          column="MESES_COTIZADOS"         type="integer"/>
+
+        <property name="expedienteId"       column="ID_EXPEDIENTE"     type="long"/>
+        <property name="motivoSolicitud"    column="MOTIVO_SOLICITUD"  type="string"  length="500"/>
+        <property name="motivoDenegacion"   column="MOTIVO_DENEGACION" type="string"  length="500"/>
+        <property name="funcionarioResolutor" column="FUNCIONARIO_RES" type="string"  length="50"/>
+
+        <property name="periodoUltimoPago"        column="PERIODO_ULT_PAGO"      type="string"  length="7"/>
+        <property name="pagosMensualesRealizados" column="PAGOS_REALIZADOS"      type="integer"/>
+
+        <property name="fechaCreacion"       column="FECHA_CREACION"     type="timestamp"/>
+        <property name="fechaModificacion"   column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"     column="USUARIO_CREACION"   type="string" length="50"/>
+        <property name="usuarioModificacion" column="USUARIO_MODIF"      type="string" length="50"/>
+
+    </class>
+
+</hibernate-mapping>

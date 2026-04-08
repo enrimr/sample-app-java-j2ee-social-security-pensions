@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE tiles-definitions PUBLIC
+    "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+    "http://jakarta.apache.org/struts/dtds/tiles-config_1_1.dtd">
+
+<!--
+  Definicion de plantillas Tiles para la aplicacion GISS.
+  Todas las paginas usan una plantilla base con cabecera y pie corporativo.
+
+  @author GISS Development Team
+  @version 1.0
+  @since 2008
+-->
+<tiles-definitions>
+
+    <!-- Plantilla base: cabecera + menu lateral + contenido + pie -->
+    <definition name=".baseLayout" path="/WEB-INF/tiles/template.jsp">
+        <put name="title"     value="GISS - Gestión Integral de la Seguridad Social"/>
+        <put name="header"    value="/jsp/common/header.jsp"/>
+        <put name="menu"      value="/jsp/common/menu.jsp"/>
+        <put name="footer"    value="/jsp/common/footer.jsp"/>
+        <put name="content"   value=""/>
+    </definition>
+
+    <!-- Páginas de Seguridad -->
+    <definition name="login"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Acceso al Sistema"/>
+        <put name="content" value="/jsp/seguridad/login.jsp"/>
+    </definition>
+
+    <!-- Páginas de Afiliados -->
+    <definition name="altaAfiliado"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Alta de Afiliado"/>
+        <put name="content" value="/jsp/afiliados/altaAfiliado.jsp"/>
+    </definition>
+
+    <definition name="consultaAfiliado"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Consulta de Afiliados"/>
+        <put name="content" value="/jsp/afiliados/consultaAfiliado.jsp"/>
+    </definition>
+
+    <!-- Páginas de Pensiones -->
+    <definition name="solicitarPension"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Solicitud de Pensión"/>
+        <put name="content" value="/jsp/pensiones/solicitarPension.jsp"/>
+    </definition>
+
+    <definition name="listadoPensiones"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Pensiones del Afiliado"/>
+        <put name="content" value="/jsp/pensiones/listadoPensiones.jsp"/>
+    </definition>
+
+    <!-- Páginas de Pagos -->
+    <definition name="historialPagos"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Historial de Pagos"/>
+        <put name="content" value="/jsp/pagos/historialPagos.jsp"/>
+    </definition>
+
+    <!-- Páginas de Cotizaciones -->
+    <definition name="historialCotizaciones"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Historial de Cotizaciones"/>
+        <put name="content" value="/jsp/cotizaciones/historialCotizaciones.jsp"/>
+    </definition>
+
+    <!-- Páginas de Batch -->
+    <definition name="controlBatch"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Control de Procesos Batch"/>
+        <put name="content" value="/jsp/batch/controlBatch.jsp"/>
+    </definition>
+
+    <!-- Páginas de Auditoría -->
+    <definition name="consultaAuditoria"
+                extends=".baseLayout">
+        <put name="title"   value="GISS - Registro de Auditoría"/>
+        <put name="content" value="/jsp/auditoria/consultaAuditoria.jsp"/>
+    </definition>
+
+</tiles-definitions>

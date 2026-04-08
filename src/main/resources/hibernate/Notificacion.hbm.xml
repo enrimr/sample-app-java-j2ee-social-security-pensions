@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad Notificacion.
+  Tabla: GISS_NOTIFICACIONES
+  Secuencia Oracle: SEQ_NOTIFICACIONES
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.notificaciones.model">
+
+    <class name="Notificacion" table="GISS_NOTIFICACIONES" optimistic-lock="version">
+
+        <id name="id" column="ID_NOTIFICACION" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_NOTIFICACIONES</param>
+            </generator>
+        </id>
+
+        <version name="version" column="VERSION" type="integer"/>
+
+        <!-- Afiliado destinatario -->
+        <property name="nss"                    column="NSS"                    type="string" length="12" not-null="true"/>
+        <property name="destinatarioEmail"      column="EMAIL_DESTINATARIO"     type="string" length="100" not-null="true"/>
+
+        <!-- Tipo de notificación -->
+        <!-- ALTA_CONFIRMADA | PENSION_APROBADA | PENSION_DENEGADA | PAGO_EMITIDO | etc. -->
+        <property name="tipoNotificacion"   column="TIPO_NOTIFICACION"      type="string" length="50" not-null="true"/>
+
+        <!-- Contenido del mensaje -->
+        <property name="asunto"             column="ASUNTO"                 type="string" length="200" not-null="true"/>
+        <property name="cuerpoHtml"         column="CUERPO_HTML"            type="text"   not-null="true"/>
+
+        <!-- Estado de envío -->
+        <!-- PENDIENTE | ENVIADA | FALLIDA -->
+        <property name="estadoEnvio"        column="ESTADO_ENVIO"           type="string" length="15" not-null="true"/>
+
+        <!-- Control de reintentos -->
+        <property name="intentos"           column="INTENTOS"               type="integer" not-null="true"/>
+        <property name="proximoIntento"     column="PROXIMO_INTENTO"        type="timestamp"/>
+        <property name="errorEnvio"         column="ULTIMO_ERROR"           type="string" length="500"/>
+
+        <!-- Fechas -->
+        <property name="fechaEnvio"         column="FECHA_ENVIO"            type="timestamp"/>
+
+        <!-- Auditoría -->
+        <property name="fechaCreacion"          column="FECHA_CREACION"     type="timestamp" not-null="true"/>
+        <property name="fechaModificacion"      column="FECHA_MODIFICACION" type="timestamp"/>
+        <property name="usuarioCreacion"        column="USUARIO_CREACION"   type="string"    length="50"/>
+        <property name="usuarioModificacion"    column="USUARIO_MODIFICACION" type="string"  length="50"/>
+
+    </class>
+
+</hibernate-mapping>

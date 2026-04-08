@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<!--
+  Mapeo Hibernate para la entidad AuditoriaRegistro.
+  Tabla: GISS_AUDITORIA
+  Secuencia Oracle: SEQ_AUDITORIA
+
+  Los registros de auditoría son inmutables (solo INSERT).
+  Usan REQUIRES_NEW para sobrevivir al rollback de la transacción principal.
+
+  @author GISS Development Team
+  @since 2008
+-->
+<hibernate-mapping package="com.segsocial.giss.auditoria.model">
+
+    <class name="AuditoriaRegistro" table="GISS_AUDITORIA" optimistic-lock="none"
+           mutable="true">
+
+        <id name="id" column="ID_AUDITORIA" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_AUDITORIA</param>
+            </generator>
+        </id>
+
+        <!-- Sin versioning: los registros de auditoría nunca se actualizan -->
+
+        <!-- Usuario que realizó la acción -->
+        <property name="login"              column="LOGIN"              type="string" length="50"/>
+
+        <!-- Código de la acción realizada -->
+        <!-- ALTA_AFILIADO | BAJA_AFILIADO | MODIFICACION_AFILIADO | -->
+        <!-- SOLICITUD_PENSION | APROBACION_PENSION | PAGO_NOMINA | -->
+        <!-- LOGIN_OK | LOGIN_FALLIDO | BATCH_INICIO | CONSULTA_CICS | etc. -->
+        <property name="accion"             column="ACCION"             type="string" length="50"  not-null="true"/>
+
+        <!-- NSS del afiliado afectado (puede ser null para acciones de sistema) -->
+        <property name="nssAfectado"        column="NSS_AFECTADO"       type="string" length="12"/>
+
+        <!-- Descripción legible de la operación -->
+        <property name="descripcion"        column="DESCRIPCION"        type="string" length="500"/>
+
+        <!-- Datos anteriores al cambio (para auditoría de modificaciones) -->
+        <property name="datosAnteriores"    column="DATOS_ANTERIORES"   type="text"/>
+
+        <!-- Información de acceso -->
+        <property name="ipOrigen"           column="IP_ORIGEN"          type="string" length="50"/>
+
+        <!-- Timestamp de la acción -->
+        <property name="fechaAccion"        column="FECHA_ACCION"       type="timestamp" not-null="true"/>
+
+        <!-- Auditoría del propio registro -->
+        <property name="fechaCreacion"      column="FECHA_CREACION"     type="timestamp" not-null="true"/>
+        <property name="usuarioCreacion"    column="USUARIO_CREACION"   type="string"    length="50"/>
+
+    </class>
+
+</hibernate-mapping>
