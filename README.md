@@ -1,4 +1,4 @@
-# GISS — Gestión Integral de la Seguridad Social
+# Gestión Integral de la Seguridad Social
 
 Aplicación **monolítica J2EE** que simula el sistema de gestión de pensiones y prestaciones de la Seguridad Social española, desarrollada con las tecnologías y estilos de programación de **2008**. Diseñada como objetivo de modernización para agentes de IA.
 
